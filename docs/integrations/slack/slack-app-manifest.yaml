@@ -1,0 +1,22 @@
+_metadata:
+  major_version: 2
+
+display_information:
+  name: Perseus Engineering Notifier
+  description: Posts sanitized, evidence-linked GitHub engineering events.
+  background_color: "#17202A"
+
+features:
+  bot_user:
+    display_name: Perseus Engineering Notifier
+    always_online: false
+
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

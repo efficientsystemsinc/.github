@@ -1,0 +1,61 @@
+name: Reusable PR evidence gate
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "enforce fails on structural findings; advisory only reports"
+        required: false
+        default: enforce
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Validate mode
+        env:
+          POLICY_MODE: ${{ inputs.mode }}
+        run: |
+          case "$POLICY_MODE" in
+            enforce|advisory) ;;
+            *) echo "mode must be enforce or advisory" >&2; exit 2 ;;
+          esac
+
+      - name: Check out the exact policy workflow revision
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .review-policy
+          persist-credentials: false
+
+      - name: Collect changed paths without checking out PR code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          test -n "$PR_NUMBER"
+          gh api --paginate \
+            "repos/$REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" \
+            --jq '.[].filename' > "$RUNNER_TEMP/changed-files.txt"
+
+      - name: Evaluate PR evidence policy
+        env:
+          POLICY_MODE: ${{ inputs.mode }}
+        run: |
+          python3 .review-policy/scripts/pr_evidence_gate.py \
+            --event "$GITHUB_EVENT_PATH" \
+            --files "$RUNNER_TEMP/changed-files.txt" \
+            --mode "$POLICY_MODE"
+
+      - name: Run policy unit tests
+        run: python3 -m unittest discover -s .review-policy/tests -v

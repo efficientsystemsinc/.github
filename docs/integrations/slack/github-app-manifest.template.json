@@ -1,0 +1,25 @@
+{
+  "name": "Perseus Engineering Notifier",
+  "url": "https://github.com/efficientsystemsinc/.github/tree/main/docs/integrations/slack",
+  "hook_attributes": {
+    "url": "https://notify.perseus.so/github/webhooks",
+    "active": true
+  },
+  "public": false,
+  "default_permissions": {
+    "actions": "read",
+    "checks": "read",
+    "metadata": "read",
+    "organization_projects": "read",
+    "pull_requests": "read"
+  },
+  "default_events": [
+    "check_run",
+    "projects_v2_item",
+    "projects_v2_status_update",
+    "pull_request",
+    "pull_request_review",
+    "pull_request_review_thread",
+    "workflow_run"
+  ]
+}
