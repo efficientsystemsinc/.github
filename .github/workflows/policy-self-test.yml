@@ -22,4 +22,5 @@ jobs:
       - name: Compile and test
         run: |
           python3 -m py_compile scripts/pr_evidence_gate.py
+          python3 -m py_compile scripts/slack_notification_contract.py
           python3 -m unittest discover -s tests -v

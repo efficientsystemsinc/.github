@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/efficientsystemsinc/.github/docs/integrations/slack/normalized-event.schema.json",
+  "title": "Perseus sanitized Slack notification event",
+  "type": "object",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "enum": ["pull_request", "agent_activity", "anti_slop"]
+          }
+        },
+        "required": ["category"]
+      },
+      "then": {
+        "required": ["pr_number"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "severity": {
+            "enum": ["action", "warning"]
+          }
+        },
+        "required": ["severity"]
+      },
+      "then": {
+        "required": ["next_action"]
+      }
+    }
+  ],
+  "required": [
+    "schema_version",
+    "event_id",
+    "category",
+    "severity",
+    "state",
+    "repo",
+    "title",
+    "plain_result",
+    "evidence_url"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "category": {
+      "enum": [
+        "pull_request",
+        "ci",
+        "project",
+        "agent_activity",
+        "anti_slop",
+        "integration_health"
+      ]
+    },
+    "severity": {
+      "enum": ["info", "action", "warning"]
+    },
+    "state": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 48,
+      "pattern": "^[a-z][a-z0-9_-]+$"
+    },
+    "repo": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^efficientsystemsinc/[A-Za-z0-9_.-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 180
+    },
+    "plain_result": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "evidence_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://github\\.com/efficientsystemsinc/[^?]+$"
+    },
+    "actor": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "pr_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "next_action": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "unknowns": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 180
+      }
+    }
+  }
+}

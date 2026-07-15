@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "event_id": "delivery-01234567",
+  "category": "anti_slop",
+  "severity": "action",
+  "state": "evidence_failed",
+  "repo": "efficientsystemsinc/perseus",
+  "pr_number": 253,
+  "title": "Benchmark result review",
+  "plain_result": "The result claim does not identify the dataset version or raw result artifact.",
+  "evidence_url": "https://github.com/efficientsystemsinc/perseus/actions/runs/123456789",
+  "actor": "github-actions",
+  "next_action": "Add the dataset version and an immutable artifact, then rerun the evidence gate.",
+  "unknowns": [
+    "The claimed improvement has not been independently reproduced."
+  ]
+}

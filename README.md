@@ -43,6 +43,14 @@ jobs:
 `mode: advisory` reports the same findings without failing. Use it temporarily
 for a measured rollout, never as a silent permanent bypass.
 
+## Slack engineering notifications
+
+The proposed read-only GitHub-to-Slack notification boundary, event/channel
+matrix, minimal permissions, sanitized message contract, and exact installation
+runbook are in [`docs/integrations/slack`](docs/integrations/slack/README.md).
+They are staged policy and test code only: no app, OAuth grant, token, webhook,
+message, or deployment is created by this repository.
+
 ## What this does not do
 
 - It does not run repository tests, linters, benchmarks, or secret scanners.
